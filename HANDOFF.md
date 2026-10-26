@@ -1,6 +1,6 @@
 # Handoff: AC12 PLC to Cloud Database POC
 
-Read this first in any new Claude session. Then open `ignition-trial/POC_PLAN.md`, which is the step-by-step checklist.
+Read this first in any new session. Then open `ignition-trial/LAPTOP_TASK_PLAN.md`, the current execution checklist for this laptop. `ignition-trial/POC_PLAN.md` is the original setup plan; the current checklist updates its starting point and validation requirements.
 
 Last updated: 2026-10-26
 
@@ -20,7 +20,7 @@ Run a proof of concept that sends live, **read-only** data from a fully automate
 | Cloud target | **Cloud database (Postgres)**, not MQTT | Fewer moving parts, the data can be queried with SQL straight away, and Ignition's store-and-forward covers internet drops. MQTT can be added later as a second output. |
 | Database host | **Neon** (free plan) recommended | Plain Postgres over IPv4 with TLS. Supabase also works, but its free tier needs the *Session pooler* host because the direct host is IPv6-only. |
 | Ignition edition | **Standard** (2-hour trial, can be reset) | **Not Maker.** Maker is licensed for personal, non-commercial use only, and this is a company machine. |
-| Write access | **Strictly read-only** | All 2,755 PLC tags have External Access = Read/Write, so Ignition's `readOnly` is the only protection. |
+| Write access | **Strictly read-only** | The exported PLC tags allow external writes. Keep imported tags `readOnly` and review transaction groups, scripts, bindings, and other OPC access for write behavior. |
 | ignition-mcp ([WhiskeyHouse/ignition-mcp](https://github.com/WhiskeyHouse/ignition-mcp)) | **Not used for the POC** | Needs Ignition 8.3+, the `ign` CLI, WebDev and Python 3.11. It exposes `tags_write` and `script_run`, and has no client authentication. It's a young project (about 39 stars, no releases). Possibly useful later, on a dev gateway only. |
 
 ## Where things stand
@@ -28,9 +28,15 @@ Run a proof of concept that sends live, **read-only** data from a fully automate
 - [x] Tag database pulled out of the `.ACD` file. No Studio 5000 was needed (see Tools below).
 - [x] 65 trial tags picked, and the Ignition import JSON built.
 - [x] Step-by-step POC plan written (`ignition-trial/POC_PLAN.md`).
-- [~] **Phase 1 (Install Ignition)** was started on the **first laptop**. The setup wizard was mistakenly on **Maker Edition**, and the user was told to go back or reset the gateway to **Standard**. The service was restarted (gateway reported RUNNING), but **whether the edition is now Standard has not been checked**.
-- [ ] Phases 0, 2–8 not started.
-- **The user is moving to another laptop.** Ignition has to be installed there, starting Phase 1 again. Choose **Standard** at the edition step and keep the default ports 8088 / 8043 / 8060.
+- [x] Repository cloned onto the laptop that will connect to the PLC; baseline commit `87bba29b70aa735f534568f36d2ed7e91e655223`.
+- [x] **Ignition and Designer are already running on this laptop**, per the user. Read-only checks confirmed the Ignition service Running and the local gateway responding at `http://localhost:8088`.
+- [x] Local core JARs identify **8.3.10**, installed at **`C:\ignite`**. Required Logix Driver, OPC UA, SQL Bridge, Historian Core, and SQL Historian module packages are present.
+- [x] Static import audit: 65 atomic tags, six folders, all `readOnly: true`, all target `AC12_PLC`. No explicit tag groups are supplied, so scan rates must be configured.
+- [x] Detailed current-laptop task list written in `ignition-trial/LAPTOP_TASK_PLAN.md`.
+- [ ] Verify **Standard edition**, displayed version, active trial/license, and module runtime health. Earlier setup on the first laptop used Maker accidentally; the current laptop's edition has not been checked.
+- [ ] Confirm Designer project/provider. An existing `ostomy_bag` project directory was observed; determine its relationship to the planned `AC12_POC` before changes.
+- [ ] Identify/connect the wired NIC or USB Ethernet adapter: no Ethernet adapter appeared in the initial Windows adapter inventory. Wi-Fi and Tailscale were active.
+- [ ] PLC IP/subnet, assigned laptop IP, switch port, program correspondence, cloud configuration, and live tests remain unverified in this session. No PLC probing or operational configuration changes were performed.
 
 ## Facts about the PLC (from the .ACD)
 
@@ -57,17 +63,17 @@ Run a proof of concept that sends live, **read-only** data from a fully automate
 | Product | `CELL_PRODUCT_SKU_LOADED`, `CELL_BAG_TYPE_RECIPE_LOADED`, `CELL_BARRIER_TYPE_RECIPE_LOADED` |
 | Rejects | 19 `*_REJECT_CNT.ACC` COUNTERs, one or more per station |
 | Process | `PREHEAT1/2_UP/LOW_TOOL/BLOCK_TEMP_REAL` (°C), `GLUE_OUT_PRESSURE_REAL` (PSI), `GLUE_IN/OUT_PRESSURE_DISPLAY` (bar) |
-| Health | `CELL_TIMING_BIT_1000`, which flips every second; if it stops changing, the data is stale |
+| Health | `CELL_TIMING_BIT_1000`: verify its live waveform/pulse width and choose a suitable scan rate; assess staleness using quality and last observed change |
 
 ## Ignition setup assumptions (the import JSON depends on these)
 
 - Device name: **`AC12_PLC`** exactly, using the Allen-Bradley Logix Driver with hostname = the PLC's IP.
 - Imported tag folder: `AC12/{State,Production,Product,Rejects,Process,Health}`.
 - OPC paths look like `ns=1;s=[AC12_PLC]CELL_CYCLES`. Every tag has `readOnly: true`.
-- Database connection: `CloudDB`, URL `jdbc:postgresql://<host>:5432/ac12?sslmode=require`, user `ignition_writer`.
+- Database connection: `CloudDB`, user `ignition_writer`. Current preferred URL: `jdbc:postgresql://<host>:5432/ac12?sslmode=verify-full`, with tested JDBC certificate trust settings; the original plan used encryption-only `sslmode=require`.
 - Historian: `CloudHistorian`.
-- Transaction group: `AC12_CycleLog`, writing to table `ac12_cycle_log`. It's triggered when `CELL_CYCLES` changes, so it writes one row per machine cycle.
-- Verification SQL (queries A–E) is in `POC_PLAN.md`.
+- Transaction group: `AC12_CycleLog`, writing to table `ac12_cycle_log`. Trigger on observed changes of `CELL_CYCLES`; prove acquisition and group evaluation are fast enough before claiming one row per cycle. Configure OPC-to-DB inserts, disable trigger reset and both handshakes, and retain store-and-forward.
+- Verification SQL (queries A–E) is in `POC_PLAN.md`. The current checklist adds bounded runs, reset handling, duplicate detection, quality checks, and timestamp/latency verification.
 
 ## Repo layout
 
@@ -77,6 +83,7 @@ README.md                          short overview
 NEW_1PC_PROGRAM_10_09_2026.ACD     PLC program (customer's / machine builder's; keep the repo PRIVATE)
 ignition-trial/
   POC_PLAN.md                      step-by-step checklist, pass criteria, SQL, test log
+  LAPTOP_TASK_PLAN.md              current laptop readiness, detailed tasks, gates, and acceptance
   all_plc_tags.csv                 all 2,755 tags: scope, Ignition path, type, access, description
   trial_tags.csv                   the 65 POC tags
   trial_tags_ignition.json         Ignition tag import file (Designer > Tag Browser > Import Tags)
@@ -96,15 +103,16 @@ python -I tools/build_trial_tags.py ignition-trial/all_plc_tags.csv ignition-tri
 
 - **The Ignition trial stops every 2 hours.** Click Reset Trial on the gateway web page. Plan each test window around it.
 - Tags dragged from the OPC browser start as **read/write**. Set Read Only before saving.
-- The laptop's Ethernet adapter must have a static IP and **no default gateway**. Internet goes over Wi-Fi. No Internet Connection Sharing or bridging between the two.
+- The laptop's Ethernet adapter must have an assigned static IP and **no default gateway**. Internet goes over Wi-Fi. Verify no Internet Connection Sharing, bridging, IP forwarding, or conflicting VPN routes; leaving the gateway blank alone does not disable forwarding.
 - Restarting the Ignition Windows service needs admin rights. From a normal shell, `Restart-Service Ignition` fails with "Cannot open Ignition service". Run it through an elevated (UAC) prompt.
 - To reset the gateway back to the setup wizard (for example to change the edition), run `gwcmd.bat --reset` from the Ignition install folder as admin, then restart the service.
 - Ignition 8.3 menu names in the plan haven't been checked against the live UI. Adjust them if they differ.
-- `t_stamp` in the transaction group table is written in the laptop's local time.
+- Verify the actual `t_stamp` column type and timezone behavior. Record sample time and ingestion time with an explicit UTC/display-time policy before measuring latency.
+- Store-and-forward protects records already acquired during cloud outages. It cannot reconstruct cycle observations missed during a PLC-link outage or trial expiry.
 
 ## Next steps
 
-1. On the new laptop, install Ignition 8.3 with the **Standard** edition. Follow POC_PLAN Phase 1.
-2. Phase 0 approvals in parallel: the PLC's IP, a laptop IP and a switch port, IT/OT approval for outbound TCP 5432, and confirming the program version.
-3. Phase 2: create the Neon database. Phase 3: connect Ignition to it. Phase 4: dry run with the simulator.
-4. Then go to the machine (Phases 5–8).
+1. Follow `LAPTOP_TASK_PLAN.md` Phase A: back up the existing gateway, verify Standard edition/module health, and reconcile the current Designer project/provider.
+2. In parallel, resolve wired Ethernet hardware, PLC/subnet details, an assigned laptop IP and switch port, existing IT/OT authorization, and running-program correspondence (Phase B).
+3. Confirm/provision cloud Postgres, configure `CloudDB`/`CloudHistorian`, and prove simulator logging plus buffering before live acquisition (Phases C–D).
+4. Review all read-only settings and scan rates, then connect, validate values/cycle completeness, test recovery, and perform the soak run (Phases E–I).

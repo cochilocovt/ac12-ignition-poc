@@ -1,5 +1,7 @@
 # AC12 Bag Machine: PLC to Cloud Database POC
 
+**Current laptop update (2026-10-26):** Ignition and Designer are already running. Use [LAPTOP_TASK_PLAN.md](LAPTOP_TASK_PLAN.md) as the current execution checklist. It updates installation status, module verification, networking, read-only logging settings, scan rates, timestamps, and acceptance calculations. The text below is the original plan and includes assumptions corrected in that checklist.
+
 **Goal:** prove that live data from the AC12 machine (CompactLogix 5380) can flow **read-only** through Ignition on this laptop into a cloud Postgres database, survive network drops, and be queried for cycles, rejects and temperatures.
 
 ```
