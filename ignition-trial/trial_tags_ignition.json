@@ -1,0 +1,692 @@
+{
+  "name": "AC12",
+  "tagType": "Folder",
+  "tags": [
+    {
+      "name": "State",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "CELL_STARTED",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_STARTED",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "CELL HAS BEEN STARTED IN AUTO CELL"
+        },
+        {
+          "name": "CELL_AUTO_ENABLED",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_AUTO_ENABLED",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "CELL ENABLED FOR AUTO CYCLE READY FOR START CELL"
+        },
+        {
+          "name": "CELL_KEY_AUTO_MODE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_KEY_AUTO_MODE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "CELL KEYSWITCH CONFIGURATION IS IN AUTO MODE CELL"
+        },
+        {
+          "name": "CELL_KEY_MAN_MODE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_KEY_MAN_MODE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "CELL KEYSWITCH CONFIGURATION IS IN MANUAL MODE CELL"
+        },
+        {
+          "name": "CELL_MANUAL_MODE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_MANUAL_MODE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "SOFTWARE MANUAL MODE CELL (REQUIRES PASSWORD)"
+        },
+        {
+          "name": "CELL_STATUS",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_STATUS",
+          "dataType": "Int2",
+          "readOnly": true,
+          "documentation": "CELL STATUS FOR HMI CELL"
+        },
+        {
+          "name": "CELL_MESSAGE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_MESSAGE",
+          "dataType": "Int2",
+          "readOnly": true,
+          "documentation": "HMI MESSAGE DISPLAY CELL"
+        },
+        {
+          "name": "CELL_ALARMS_ACTIVE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_ALARMS_ACTIVE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "ALARMS ARE ACTIVATED CELL"
+        },
+        {
+          "name": "CELL_ALARM_RED_LIGHT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_ALARM_RED_LIGHT",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "SYSTEM ALARM CELL"
+        },
+        {
+          "name": "CELL_ESTOP_PRESSED",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_ESTOP_PRESSED",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "AN ESTOP IS PRESSED ON CELL"
+        },
+        {
+          "name": "CELL_SAFETY_DOOR_OPEN",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_SAFETY_DOOR_OPEN",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "A SAFETY DOOR IS OPEN CELL"
+        },
+        {
+          "name": "CELL_PRESSURE_OK",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_PRESSURE_OK",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "CELL PRESSURE OK CELL"
+        },
+        {
+          "name": "CELL_COMM_READY",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_COMM_READY",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "CELL COMMUNICATIONS ARE READY CELL"
+        },
+        {
+          "name": "CELL_MULTIPLE_FAILURES",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_MULTIPLE_FAILURES",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "MULTIPLE CELL FAILURES DETECTED CELL"
+        },
+        {
+          "name": "CELL_EMPTY_ACTIVE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_EMPTY_ACTIVE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "CELL EMPTY ACTIVE CELL"
+        },
+        {
+          "name": "CELL_TOOL_CHANGE_MODE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_TOOL_CHANGE_MODE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "TOOL CHANGE MODE IS ACTIVE CELL"
+        },
+        {
+          "name": "CELL_SINGLE_PART_MODE_ACTIVE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_SINGLE_PART_MODE_ACTIVE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "SINGLE PART MODE ACTIVE CELL"
+        },
+        {
+          "name": "R1_AUTO_MODE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]R1_AUTO_MODE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "AUTO MODE READY FOR RESET BAG LOAD ROBOT (R1)"
+        },
+        {
+          "name": "R2_AUTO_MODE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]R2_AUTO_MODE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "AUTO MODE READY FOR RESET BARRIER LOAD ROBOT (R2)"
+        },
+        {
+          "name": "R3_AUTO_MODE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]R3_AUTO_MODE",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "AUTO MODE READY FOR RESET BAG OFFLOAD ROBOT (R3)"
+        }
+      ]
+    },
+    {
+      "name": "Production",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "CELL_CYCLES",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_CYCLES",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "DISPLAY TOTAL MACHINE CYCLES FROM START UP TO PRESENT CELL"
+        },
+        {
+          "name": "CELL_CYCLE_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_CYCLE_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "COUNT MACHINE CYCLES FROM MACHINE STARTUP TO PRESENT"
+        },
+        {
+          "name": "CELL_CYCLE_TIME_AVG_10",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_CYCLE_TIME_AVG_10",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "AVERAGE CELL CYCLE TIMES OVER LAST 10 CYCLE SAMPLE CELL"
+        },
+        {
+          "name": "CELL_CYCLE_TIME_AVG_100",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_CYCLE_TIME_AVG_100",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "AVERAGE CELL CYCLE TIMES OVER LAST 100 CYCLE SAMPLE CELL"
+        },
+        {
+          "name": "CELL_CYCLE_TIME_MACHINE_CYCLE",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_CYCLE_TIME.MACHINE_CYCLE",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "CELL CYCLE TIMES CELL"
+        },
+        {
+          "name": "CELL_CYCLE_TIME_MAIN_DIAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_CYCLE_TIME.MAIN_DIAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "CELL CYCLE TIMES CELL"
+        },
+        {
+          "name": "CELL_RUNTIME_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_RUNTIME_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "CELL AUTO RUNTIME SCALED TO HOURS"
+        },
+        {
+          "name": "OFFLOAD_CONV_STACK_COUNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]OFFLOAD_CONV_STACK_COUNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FINISHED PART PLACE COUNT ON CURRENT STACK OFFLOAD CONVEYOR"
+        },
+        {
+          "name": "INDEX_COUNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]Program:_01_MAIN_DIAL.INDEX_COUNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "NUMBER OF INDEXES COUNTER SINCE LAST ZERO OF ENCODER MAIN DIAL"
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "CELL_PRODUCT_SKU_LOADED",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_PRODUCT_SKU_LOADED",
+          "dataType": "String",
+          "readOnly": true,
+          "documentation": "PRODUCT SKU LOADED AND DISPLAYED ON HMI CELL"
+        },
+        {
+          "name": "CELL_BAG_TYPE_RECIPE_LOADED",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_BAG_TYPE_RECIPE_LOADED",
+          "dataType": "Int2",
+          "readOnly": true,
+          "documentation": "BAG TYPE FROM PLC TO ROBOT LOADED FROM RECIPE CELL 1 = DRAINABLE"
+        },
+        {
+          "name": "CELL_BARRIER_TYPE_RECIPE_LOADED",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_BARRIER_TYPE_RECIPE_LOADED",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "BARRIER TYPE LOADED FROM RECIPE CELL 1= SM,4.25X4.25 2= MED/LG,4.75X5.00 8=DIAMOND"
+        },
+        {
+          "name": "CELL_ID_NUM",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_ID_NUM",
+          "dataType": "Int2",
+          "readOnly": true,
+          "documentation": "CELL ID NUMBER FOR SETTING CELL SPECIFIC PARAMETERS 1= SD 1 PC AC#1 2= SD 1 PC AC#2 3= BAL 1 PC AC#3 4= BAL 1 PC AC#4 5= BAL 1 PC AC#5 9=SD 1 PC AC#9 10=KAS 1 PC AC#10 11=KAS 1 PC AC#11"
+        }
+      ]
+    },
+    {
+      "name": "Rejects",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "BAG_OFFLOAD_BAG_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]BAG_OFFLOAD_BAG_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BAG REJECTED BAG OFFLOAD STATION"
+        },
+        {
+          "name": "BAG_OFFLOAD_BARRIER_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]BAG_OFFLOAD_BARRIER_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BARRIER REJECTED DUE TO PROCESS BAG OFFLOAD STATION"
+        },
+        {
+          "name": "BAG_OFFLOAD_BARRIER_VIS_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]BAG_OFFLOAD_BARRIER_VIS_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BARRIER REJECTED DUE TO VISION LIGHT TABLE BARRIER LOAD ROBOT (R2)"
+        },
+        {
+          "name": "BAG_OFFLOAD_BARRIER_COR_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]BAG_OFFLOAD_BARRIER_COR_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BARRIER REJECTED DUE TO CORONA HEAD INCOMPLETE CYCLE BAG OFFLOAD STATION"
+        },
+        {
+          "name": "VISION_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]VISION_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR VISION INSPECTION STATION"
+        },
+        {
+          "name": "FORMING_PRESSURE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]FORMING_PRESSURE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR PRESSURE FAILURE BARRIER FORMING STATION"
+        },
+        {
+          "name": "FORMING_INC_CYCLE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]FORMING_INC_CYCLE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR INCOMPLETE CYCLE BARRIER FORMING STATION"
+        },
+        {
+          "name": "GLUE_OPEN_TIME_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]GLUE_OPEN_TIME_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR EXCEEDING OPEN TIME BAG GLUE STATION"
+        },
+        {
+          "name": "GLUE_OUT_PRESSURE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]GLUE_OUT_PRESSURE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR PRESSURE FAILURE BAG GLUE STATION"
+        },
+        {
+          "name": "GLUE_INC_CYCLE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]GLUE_INC_CYCLE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR INCOMPLETE CYCLE BAG GLUE STATION"
+        },
+        {
+          "name": "PNC_PRESSURE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PNC_PRESSURE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR PRESSURE FAILURE BARRIER PRESS-N-CURE STATION"
+        },
+        {
+          "name": "PNC_OPEN_TIME_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PNC_OPEN_TIME_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR EXCEEDING OPEN TIME BARRIER PRESS-N-CURE STATION"
+        },
+        {
+          "name": "PREHEAT1_UP_TEMP_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT1_UP_TEMP_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BARRIER UPPER TOOLING TEMPERATURE PREHEAT STATION 1"
+        },
+        {
+          "name": "PREHEAT1_LOW_TEMP_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT1_LOW_TEMP_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BARRIER LOWER TOOLING TEMPERATURE PREHEAT STATION 1"
+        },
+        {
+          "name": "PREHEAT2_UP_TEMP_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT2_UP_TEMP_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BARRIER UPPER TOOLING TEMPERATURE PREHEAT STATION 2"
+        },
+        {
+          "name": "PREHEAT2_LOW_TEMP_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT2_LOW_TEMP_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR BARRIER LOWER TOOLING TEMPERATURE PREHEAT STATION 2"
+        },
+        {
+          "name": "PRINT_INC_CYCLE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PRINT_INC_CYCLE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR INCOMPLETE CYCLE BARRIER PRINTING STATION"
+        },
+        {
+          "name": "PUNCH_INC_CYCLE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PUNCH_INC_CYCLE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR INCOMPLETE CYCLE BARRIER PUNCH STATION"
+        },
+        {
+          "name": "INKJET_PRINT_INC_CYCLE_REJECT_CNT",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]INKJET_PRINT_INC_CYCLE_REJECT_CNT.ACC",
+          "dataType": "Int4",
+          "readOnly": true,
+          "documentation": "FAILURE COUNT FOR INCOMPLETE CYCLE INKJET PRINTING STATION"
+        }
+      ]
+    },
+    {
+      "name": "Process",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "PREHEAT1_UP_TOOL_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT1_UP_TOOL_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "UPPER TOOL TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 1"
+        },
+        {
+          "name": "PREHEAT1_LOW_TOOL_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT1_LOW_TOOL_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "LOWER TOOL TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 1"
+        },
+        {
+          "name": "PREHEAT2_UP_TOOL_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT2_UP_TOOL_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "UPPER TOOL TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 2"
+        },
+        {
+          "name": "PREHEAT2_LOW_TOOL_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT2_LOW_TOOL_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "LOWER TOOL TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 2"
+        },
+        {
+          "name": "PREHEAT1_UP_BLOCK_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT1_UP_BLOCK_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "UPPER BLOCK TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 1"
+        },
+        {
+          "name": "PREHEAT1_LOW_BLOCK_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT1_LOW_BLOCK_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "LOWER BLOCK TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 1"
+        },
+        {
+          "name": "PREHEAT2_UP_BLOCK_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT2_UP_BLOCK_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "UPPER BLOCK TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 2"
+        },
+        {
+          "name": "PREHEAT2_LOW_BLOCK_TEMP_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]PREHEAT2_LOW_BLOCK_TEMP_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "LOWER BLOCK TEMPERATURE (C) REAL NUMBER TO PID LOOP BARRIER PREHEAT STATION 2"
+        },
+        {
+          "name": "GLUE_OUT_PRESSURE_REAL",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]GLUE_OUT_PRESSURE_REAL",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "OUTPUT SIDE GLUE PRESSURE (PSI) REAL NUMBER TO PID LOOP BAG GLUE STATION"
+        },
+        {
+          "name": "GLUE_IN_PRESSURE_DISPLAY",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]GLUE_IN_PRESSURE_DISPLAY",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "GLUE INPUT SIDE PRESSURE (BAR) BAG GLUE STATION HMI DISPLAY"
+        },
+        {
+          "name": "GLUE_OUT_PRESSURE_DISPLAY",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]GLUE_OUT_PRESSURE_DISPLAY",
+          "dataType": "Float4",
+          "readOnly": true,
+          "documentation": "OUTPUT SIDE GLUE PRESSURE (BAR) HMI DISPLAY BAG GLUE STATION"
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "CELL_TIMING_BIT_1000",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_TIMING_BIT_1000",
+          "dataType": "Boolean",
+          "readOnly": true,
+          "documentation": "1 SECOND TIMING BIT CELL"
+        },
+        {
+          "name": "CELL_PLC_DATE_STAMP",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[AC12_PLC]CELL_PLC_DATE_STAMP",
+          "dataType": "String",
+          "readOnly": true,
+          "documentation": "PLC DATE & TIME STAMP CELL"
+        }
+      ]
+    }
+  ]
+}
