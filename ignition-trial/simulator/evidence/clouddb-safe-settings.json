@@ -1,0 +1,7 @@
+{
+  "driver": "PostgreSQL",
+  "username": "ignition_writer.yvjbawzwjnilwuddaikj",
+  "tls_verify_full": true,
+  "properties": "autosave=always;cleanupSavepoints=true;sslrootcert=C:/ignite/data/ac12-poc-ca/supabase-prod-ca-2021.crt;",
+  "poolMaxActive": 8
+}

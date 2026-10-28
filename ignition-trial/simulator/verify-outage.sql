@@ -1,0 +1,1 @@
+SELECT "Counter" counter,"RunId" run_id,row_id,sample_at_ms,t_stamp,quality_code,"SourceGood" source_good,ingested_at,round(extract(epoch from ingested_at)*1000) AS ingested_at_ms FROM ac12.sim_cycle_log WHERE "RunId"='sim-58a0d79f-c1ff-4bb5-a763-c7c9ce6dba33' AND "Counter">1429 AND "Counter"<=1580 ORDER BY "Counter",sim_cycle_log_ndx;

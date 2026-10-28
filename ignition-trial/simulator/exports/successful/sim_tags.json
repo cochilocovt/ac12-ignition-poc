@@ -1,0 +1,92 @@
+{
+  "tags": [
+    {
+      "name": "SIM_TEST",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "dataType": "Float8",
+          "historicalDeadbandMode": "Off",
+          "historicalDeadbandStyle": "Discrete",
+          "historyEnabled": true,
+          "historyProvider": "CloudHistorian",
+          "historySampleRate": 1,
+          "historySampleRateUnits": "SEC",
+          "name": "Analog",
+          "opcItemPath": "ns=1;s=[SIM]Analog",
+          "opcServer": "Ignition OPC UA Server",
+          "readOnly": true,
+          "sampleMode": "Periodic",
+          "tagGroup": "Default",
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        },
+        {
+          "dataType": "Boolean",
+          "historicalDeadbandMode": "Off",
+          "historicalDeadbandStyle": "Discrete",
+          "historyEnabled": true,
+          "historyProvider": "CloudHistorian",
+          "historySampleRate": 1,
+          "historySampleRateUnits": "SEC",
+          "name": "Boolean",
+          "opcItemPath": "ns=1;s=[SIM]Boolean",
+          "opcServer": "Ignition OPC UA Server",
+          "readOnly": true,
+          "sampleMode": "Periodic",
+          "tagGroup": "Default",
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        },
+        {
+          "dataType": "Int8",
+          "eventScripts": [
+            {
+              "eventid": "valueChanged",
+              "script": "\t# Body of the SIM Counter valueChanged event. The import helper adds indentation.\n\t# This is an independent acquisition ledger, not a second SQL logging path.\n\tif str(tagPath) != \"[default]SIM_TEST/Counter\":\n\t    return\n\t\n\tfrom java.util import TimeZone\n\t\n\trun_value = system.tag.readBlocking([\"[default]SIM_TEST/RunId\"])[0]\n\tprevious_counter = None\n\tprevious_sample = None\n\tif previousValue is not None:\n\t    if previousValue.value is not None:\n\t        previous_counter = int(previousValue.value)\n\t    previous_sample = system.date.toMillis(previousValue.timestamp)\n\t\n\tcounter = None\n\tif currentValue.value is not None:\n\t    counter = int(currentValue.value)\n\t\n\tentry = {\n\t    \"run_id\": str(run_value.value),\n\t    \"counter\": counter,\n\t    \"previous_counter\": previous_counter,\n\t    \"sample_at_ms\": system.date.toMillis(currentValue.timestamp),\n\t    \"previous_sample_at_ms\": previous_sample,\n\t    \"observed_at_ms\": system.date.toMillis(system.date.now()),\n\t    \"quality_code\": int(currentValue.quality.getCode()),\n\t    \"is_good\": bool(currentValue.quality.isGood()),\n\t    \"initial_change\": bool(initialChange),\n\t    \"missed_events\": bool(missedEvents),\n\t    \"gateway_timezone\": TimeZone.getDefault().getID()\n\t}\n\tsystem.file.writeFile(\n\t    \"C:/ignite/data/ac12-poc-sim/acquisition.jsonl\",\n\t    system.util.jsonEncode(entry) + \"\\n\",\n\t    True\n\t)\n"
+            }
+          ],
+          "historicalDeadbandMode": "Off",
+          "historicalDeadbandStyle": "Discrete",
+          "historyEnabled": true,
+          "historyProvider": "CloudHistorian",
+          "historySampleRate": 1,
+          "historySampleRateUnits": "SEC",
+          "name": "Counter",
+          "opcItemPath": "ns=1;s=[SIM]Counter",
+          "opcServer": "Ignition OPC UA Server",
+          "readOnly": true,
+          "sampleMode": "Periodic",
+          "tagGroup": "Default",
+          "tagType": "AtomicTag",
+          "valueSource": "opc"
+        },
+        {
+          "dataType": "String",
+          "defaultValue": "SIM_ONLY",
+          "name": "MachineId",
+          "readOnly": true,
+          "tagType": "AtomicTag",
+          "valueSource": "memory"
+        },
+        {
+          "dataType": "String",
+          "defaultValue": "sim-58a0d79f-c1ff-4bb5-a763-c7c9ce6dba33",
+          "name": "RunId",
+          "tagType": "AtomicTag",
+          "value": "sim-58a0d79f-c1ff-4bb5-a763-c7c9ce6dba33",
+          "valuePersistence": "Configuration",
+          "valueSource": "memory"
+        },
+        {
+          "dataType": "Boolean",
+          "expression": "isGood({[.]Counter}) && isGood({[.]Boolean}) && isGood({[.]Analog})",
+          "name": "SourceGood",
+          "readOnly": true,
+          "tagType": "AtomicTag",
+          "valueSource": "expr"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Time Interval, Browse Path, Value Source, Data Type
+"0","Counter","ramp(0,1000000,2000000,true)","Int64"
+"0","Boolean","square(0,1,4,true)","Boolean"
+"0","Analog","sine(20,80,20,true)","Double"

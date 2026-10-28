@@ -1,0 +1,9 @@
+{
+  "run_id": "sim-58a0d79f-c1ff-4bb5-a763-c7c9ce6dba33",
+  "configuration_path": "C:\\ignite\\data\\config\\resources\\core\\ignition\\tag-definition\\default\\SIM_TEST",
+  "state": "loaded and verified; simulator running; D3-D6 proven; trial reset and final shutdown pending",
+  "project": "AC12_POC",
+  "tag_provider": "default",
+  "group": "SIM_CycleLog",
+  "execution_record": "../SIMULATOR_EXECUTION.md"
+}

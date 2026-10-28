@@ -1,0 +1,32 @@
+[
+  {
+    "tagpath": "sim_test/analog",
+    "outage_samples": 298,
+    "distinct_outage_times": 298,
+    "min_quality": 192,
+    "max_quality": 192,
+    "first_ms": 1793175661961,
+    "last_ms": 1793175966700,
+    "max_gap_ms": 2002
+  },
+  {
+    "tagpath": "sim_test/boolean",
+    "outage_samples": 298,
+    "distinct_outage_times": 298,
+    "min_quality": 192,
+    "max_quality": 192,
+    "first_ms": 1793175661961,
+    "last_ms": 1793175966700,
+    "max_gap_ms": 2002
+  },
+  {
+    "tagpath": "sim_test/counter",
+    "outage_samples": 298,
+    "distinct_outage_times": 298,
+    "min_quality": 192,
+    "max_quality": 192,
+    "first_ms": 1793175661961,
+    "last_ms": 1793175966700,
+    "max_gap_ms": 2002
+  }
+]

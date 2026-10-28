@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-28",
+  "skills": ["ignition-gateway-ops", "ignition-simulator-validation"],
+  "structural_validation": "Both installed copies passed skill-creator quick_validate.py",
+  "installation": "Installed under the current user's .codex/skills; file contents match repository sources",
+  "independent_forward_test": "Read-only assessment of section D using skills, plan, raw evidence and screenshots; did not infer full completion from a passing helper",
+  "helper_repairs": ["Declared epoch and +1 counter chain", "Source/group timestamp window and chronological ordering", "Strict Boolean quality flags and source quality code", "Matching run IDs, deterministic IDs and optional baseline context", "Complete input-field help contract"],
+  "behavioral_validation": "Real outage evidence passes. Missing rows, duplicate rows, wrong run, bad quality, shifted epoch, shifted timestamps, string false quality flags, contradictory quality code, wrong baseline run and reversed timestamps fail.",
+  "scope_limit": "Validates skill structure and offline cycle checks, not live PLC safety or unrelated runtime requirements"
+}

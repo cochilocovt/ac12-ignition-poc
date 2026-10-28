@@ -1,0 +1,13 @@
+{
+  "UPDATE_RATE": "250.0",
+  "TABLE_NAME": "sim_cycle_log",
+  "STORE_NULL_FOR_BADQUALITY": true,
+  "GROUP_EXECUTION_FLAGS": "258",
+  "EXECUTION_ENABLED": true,
+  "DATA_SOURCE": "CloudDB",
+  "TRIGGER_PATH": "SIM_TEST/Counter",
+  "UPDATE_UNITS": "MS",
+  "STORE_QUALITY": true,
+  "NAME": "SIM_CycleLog",
+  "TRIGGER_MODE": "AnyChange"
+}

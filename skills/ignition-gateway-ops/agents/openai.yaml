@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ignition Gateway Operations"
+  short_description: "Commission and troubleshoot Ignition resources"
+  default_prompt: "Use $ignition-gateway-ops to inspect this Ignition gateway and complete the authorized configuration with runtime evidence."

@@ -1,0 +1,85 @@
+{
+  "tags": [
+    {
+      "name": "SIM_TEST",
+      "tagType": "Folder",
+      "tags": [
+        {
+          "name": "Counter",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Int8",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[SIM]Counter",
+          "readOnly": true,
+          "tagGroup": "Default",
+          "historyEnabled": true,
+          "historyProvider": "CloudHistorian",
+          "sampleMode": "Periodic",
+          "historySampleRate": 1,
+          "historySampleRateUnits": "SEC",
+          "historicalDeadbandMode": "Off",
+          "historicalDeadbandStyle": "Discrete"
+        },
+        {
+          "name": "Boolean",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Boolean",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[SIM]Boolean",
+          "readOnly": true,
+          "tagGroup": "Default",
+          "historyEnabled": true,
+          "historyProvider": "CloudHistorian",
+          "sampleMode": "Periodic",
+          "historySampleRate": 1,
+          "historySampleRateUnits": "SEC",
+          "historicalDeadbandMode": "Off",
+          "historicalDeadbandStyle": "Discrete"
+        },
+        {
+          "name": "Analog",
+          "tagType": "AtomicTag",
+          "valueSource": "opc",
+          "dataType": "Float8",
+          "opcServer": "Ignition OPC UA Server",
+          "opcItemPath": "ns=1;s=[SIM]Analog",
+          "readOnly": true,
+          "tagGroup": "Default",
+          "historyEnabled": true,
+          "historyProvider": "CloudHistorian",
+          "sampleMode": "Periodic",
+          "historySampleRate": 1,
+          "historySampleRateUnits": "SEC",
+          "historicalDeadbandMode": "Off",
+          "historicalDeadbandStyle": "Discrete"
+        },
+        {
+          "name": "MachineId",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "String",
+          "value": "SIM_ONLY",
+          "readOnly": true
+        },
+        {
+          "name": "RunId",
+          "tagType": "AtomicTag",
+          "valueSource": "memory",
+          "dataType": "String",
+          "value": "SET_BY_SETUP_SCRIPT",
+          "valuePersistence": "Configuration"
+        },
+        {
+          "name": "SourceGood",
+          "tagType": "AtomicTag",
+          "valueSource": "expr",
+          "dataType": "Boolean",
+          "expression": "isGood({[.]Counter}) && isGood({[.]Boolean}) && isGood({[.]Analog})",
+          "readOnly": true
+        }
+      ]
+    }
+  ]
+}

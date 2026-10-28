@@ -1,0 +1,16 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModificationSignature": "9e954e0ae86cbf59530f8a3d845d8143b064597d7f9700f26693962818398f66",
+    "lastModification": {
+      "actor": "gambino",
+      "timestamp": "2026-10-28T08:17:03Z"
+    }
+  }
+}

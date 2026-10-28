@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ignition Simulator Validation"
+  short_description: "Prove simulator delivery and outage recovery"
+  default_prompt: "Use $ignition-simulator-validation to execute the authorized Ignition dry run and reconcile acquired data against persisted rows."

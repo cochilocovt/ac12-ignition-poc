@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects framework.version="8.3.10.2026100610" com.inductiveautomation.vision.version="12.3.10.0" timestamp="Wed Oct 28 13:47:03 IST 2026">
+	<o cls="com.inductiveautomation.factorysql.common.config.GroupConfig">
+		<o-c m="setPath" s="1;str"><str></str></o-c>
+		<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+			<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+				<o-c m="setProperties" s="1;java.util.Map">
+					<o cls="java.util.HashMap">
+						<o-c m="put" s="2;O;O">
+							<str id="0">CONFIGURED_ITEMS</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>0</ref></o-c>
+								<o-c m="setValue" s="1;O">
+									<array cls="com.inductiveautomation.factorysql.common.config.ItemConfig" len="7">
+										<o cls="com.inductiveautomation.factorysql.common.config.ItemConfig">
+											<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+												<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+													<o-c m="setProperties" s="1;java.util.Map">
+														<o cls="java.util.HashMap">
+															<o-c m="put" s="2;O;O">
+																<str id="1">DRIVING_TAG_PATH</str>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>1</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>[default]SIM_TEST/Analog</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<str id="2">TARGET_DATA_TYPE</str>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>2</ref></o-c>
+																	<o-c m="setValue" s="1;O"><enum cls="com.inductiveautomation.ignition.common.sqltags.model.types.DataType" n="Float8"/></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<str id="3">TARGET_NAME</str>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>3</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>Analog</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<str id="4">NAME</str>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>4</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>SIM_TEST/Analog</str></o-c>
+																</o>
+															</o-c>
+														</o>
+													</o-c>
+												</o>
+											</o-c>
+											<o-c m="setTypeKey" s="1;str"><str id="5">grouptag_sqltref</str></o-c>
+										</o>
+										<o cls="com.inductiveautomation.factorysql.common.config.ItemConfig">
+											<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+												<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+													<o-c m="setProperties" s="1;java.util.Map">
+														<o cls="java.util.HashMap">
+															<o-c m="put" s="2;O;O">
+																<ref>1</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>1</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>[default]SIM_TEST/Boolean</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>2</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>2</ref></o-c>
+																	<o-c m="setValue" s="1;O"><enum id="7" cls="com.inductiveautomation.ignition.common.sqltags.model.types.DataType" n="Boolean"/></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>3</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>3</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>Boolean</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>4</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>4</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>SIM_TEST/Boolean</str></o-c>
+																</o>
+															</o-c>
+														</o>
+													</o-c>
+												</o>
+											</o-c>
+											<o-c m="setTypeKey" s="1;str"><ref>5</ref></o-c>
+										</o>
+										<o cls="com.inductiveautomation.factorysql.common.config.ItemConfig">
+											<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+												<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+													<o-c m="setProperties" s="1;java.util.Map">
+														<o cls="java.util.HashMap">
+															<o-c m="put" s="2;O;O">
+																<ref>1</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>1</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>[default]SIM_TEST/Counter</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>2</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>2</ref></o-c>
+																	<o-c m="setValue" s="1;O"><enum id="8" cls="com.inductiveautomation.ignition.common.sqltags.model.types.DataType" n="Int8"/></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>3</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>3</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>Counter</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>4</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>4</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str id="19">SIM_TEST/Counter</str></o-c>
+																</o>
+															</o-c>
+														</o>
+													</o-c>
+												</o>
+											</o-c>
+											<o-c m="setTypeKey" s="1;str"><ref>5</ref></o-c>
+										</o>
+										<o cls="com.inductiveautomation.factorysql.common.config.ItemConfig">
+											<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+												<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+													<o-c m="setProperties" s="1;java.util.Map">
+														<o cls="java.util.HashMap">
+															<o-c m="put" s="2;O;O">
+																<ref>1</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>1</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>[default]SIM_TEST/MachineId</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>2</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>2</ref></o-c>
+																	<o-c m="setValue" s="1;O"><enum id="6" cls="com.inductiveautomation.ignition.common.sqltags.model.types.DataType" n="String"/></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>3</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>3</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>MachineId</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>4</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>4</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>SIM_TEST/MachineId</str></o-c>
+																</o>
+															</o-c>
+														</o>
+													</o-c>
+												</o>
+											</o-c>
+											<o-c m="setTypeKey" s="1;str"><ref>5</ref></o-c>
+										</o>
+										<o cls="com.inductiveautomation.factorysql.common.config.ItemConfig">
+											<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+												<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+													<o-c m="setProperties" s="1;java.util.Map">
+														<o cls="java.util.HashMap">
+															<o-c m="put" s="2;O;O">
+																<ref>1</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>1</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>[default]SIM_TEST/RunId</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>2</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>2</ref></o-c>
+																	<o-c m="setValue" s="1;O"><ref>6</ref></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>3</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>3</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>RunId</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>4</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>4</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>SIM_TEST/RunId</str></o-c>
+																</o>
+															</o-c>
+														</o>
+													</o-c>
+												</o>
+											</o-c>
+											<o-c m="setTypeKey" s="1;str"><ref>5</ref></o-c>
+										</o>
+										<o cls="com.inductiveautomation.factorysql.common.config.ItemConfig">
+											<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+												<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+													<o-c m="setProperties" s="1;java.util.Map">
+														<o cls="java.util.HashMap">
+															<o-c m="put" s="2;O;O">
+																<ref>1</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>1</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>[default]SIM_TEST/SourceGood</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>2</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>2</ref></o-c>
+																	<o-c m="setValue" s="1;O"><ref>7</ref></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>3</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>3</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>SourceGood</str></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>4</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>4</ref></o-c>
+																	<o-c m="setValue" s="1;O"><str>SIM_TEST/SourceGood</str></o-c>
+																</o>
+															</o-c>
+														</o>
+													</o-c>
+												</o>
+											</o-c>
+											<o-c m="setTypeKey" s="1;str"><ref>5</ref></o-c>
+										</o>
+										<o cls="com.inductiveautomation.factorysql.common.config.ItemConfig">
+											<o-c m="setProperties" s="1;com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+												<o cls="com.inductiveautomation.ignition.common.metaproperties.MetaPropertyCollection">
+													<o-c m="setProperties" s="1;java.util.Map">
+														<o cls="java.util.HashMap">
+															<o-c m="put" s="2;O;O">
+																<ref>2</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>2</ref></o-c>
+																	<o-c m="setValue" s="1;O"><ref>8</ref></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<str id="9">DRIVING_TAG_DEF</str>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>9</ref></o-c>
+																	<o-c m="setValue" s="1;O">
+																		<o cls="com.inductiveautomation.ignition.common.sqltags.TagDefinition">
+																			<o-c m="setDataType" s="1;com.inductiveautomation.ignition.common.sqltags.model.types.DataType"><ref>8</ref></o-c>
+																			<o-c m="setName" s="1;str"><str id="10">sample_at_ms</str></o-c>
+																			<o-c m="setRawValueMap" s="1;java.util.Map">
+																				<o cls="java.util.HashMap">
+																					<o-c m="put" s="2;O;O">
+																						<enum cls="com.inductiveautomation.ignition.common.sqltags.model.TagProp" n="TagType"/>
+																						<int>1</int>
+																					</o-c>
+																					<o-c m="put" s="2;O;O">
+																						<enum cls="com.inductiveautomation.ignition.common.sqltags.model.TagProp" n="Expression"/>
+																						<str>millisBetween(toDate(0), now())</str>
+																					</o-c>
+																					<o-c m="put" s="2;O;O">
+																						<enum cls="com.inductiveautomation.ignition.common.sqltags.model.TagProp" n="Name"/>
+																						<ref>10</ref>
+																					</o-c>
+																					<o-c m="put" s="2;O;O">
+																						<enum cls="com.inductiveautomation.ignition.common.sqltags.model.TagProp" n="ExpressionType"/>
+																						<int>1</int>
+																					</o-c>
+																					<o-c m="put" s="2;O;O">
+																						<enum cls="com.inductiveautomation.ignition.common.sqltags.model.TagProp" n="DataType"/>
+																						<ref>8</ref>
+																					</o-c>
+																					<o-c m="put" s="2;O;O">
+																						<o cls="com.inductiveautomation.ignition.common.sqltags.model.TagAttribute">
+																							<o-c m="setName" s="1;str"><str>alarmconfiguration</str></o-c>
+																							<o-c m="setType" s="1;java.lang.Class"><class>com.inductiveautomation.ignition.common.alarming.config.AlarmConfiguration</class></o-c>
+																						</o>
+																						<o cls="com.inductiveautomation.ignition.common.alarming.config.BasicAlarmConfiguration"/>
+																					</o-c>
+																					<o-c m="put" s="2;O;O">
+																						<enum cls="com.inductiveautomation.ignition.common.sqltags.model.TagProp" n="EventScripts"/>
+																						<o cls="com.inductiveautomation.ignition.common.sqltags.model.scripts.BasicTagEventScripts"/>
+																					</o-c>
+																				</o>
+																			</o-c>
+																		</o>
+																	</o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<ref>3</ref>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>3</ref></o-c>
+																	<o-c m="setValue" s="1;O"><ref>10</ref></o-c>
+																</o>
+															</o-c>
+															<o-c m="put" s="2;O;O">
+																<str id="11">TARGET_TYPE</str>
+																<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+																	<o-c m="setName" s="1;str"><ref>11</ref></o-c>
+																	<o-c m="setValue" s="1;O"><enum cls="com.inductiveautomation.factorysql.common.types.ItemTargetTypes" n="DB_FIELD"/></o-c>
+																</o>
+															</o-c>
+														</o>
+													</o-c>
+												</o>
+											</o-c>
+											<o-c m="setTypeKey" s="1;str"><str>grouptag_action</str></o-c>
+										</o>
+									</array>
+								</o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="12">UPDATE_RATE</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>12</ref></o-c>
+								<o-c m="setValue" s="1;O"><dbl>250.0</dbl></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="13">TABLE_NAME</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>13</ref></o-c>
+								<o-c m="setValue" s="1;O"><str>sim_cycle_log</str></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="14">STORE_NULL_FOR_BADQUALITY</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>14</ref></o-c>
+								<o-c m="setValue" s="1;O"><true/></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="15">GROUP_EXECUTION_FLAGS</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>15</ref></o-c>
+								<o-c m="setValue" s="1;O"><int>258</int></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="16">EXECUTION_ENABLED</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>16</ref></o-c>
+								<o-c m="setValue" s="1;O"><true/></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="17">DATA_SOURCE</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>17</ref></o-c>
+								<o-c m="setValue" s="1;O"><str>CloudDB</str></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="18">TRIGGER_PATH</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>18</ref></o-c>
+								<o-c m="setValue" s="1;O"><ref>19</ref></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="20">UPDATE_UNITS</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>20</ref></o-c>
+								<o-c m="setValue" s="1;O"><enum cls="com.inductiveautomation.ignition.common.util.TimeUnits" n="MS"/></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="21">STORE_QUALITY</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>21</ref></o-c>
+								<o-c m="setValue" s="1;O"><true/></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<ref>4</ref>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>4</ref></o-c>
+								<o-c m="setValue" s="1;O"><str>SIM_CycleLog</str></o-c>
+							</o>
+						</o-c>
+						<o-c m="put" s="2;O;O">
+							<str id="22">TRIGGER_MODE</str>
+							<o cls="com.inductiveautomation.ignition.common.metaproperties.TypedMetaProperty">
+								<o-c m="setName" s="1;str"><ref>22</ref></o-c>
+								<o-c m="setValue" s="1;O"><enum cls="com.inductiveautomation.factorysql.common.types.TriggerMode" n="AnyChange"/></o-c>
+							</o>
+						</o-c>
+					</o>
+				</o-c>
+			</o>
+		</o-c>
+		<o-c m="setTypeKey" s="1;str"><str>standard</str></o-c>
+	</o>
+</objects>

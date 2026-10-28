@@ -1,0 +1,18 @@
+﻿{
+    "test":  "SIM_ONLY",
+    "host":  "aws-0-ap-northeast-2.pooler.supabase.com",
+    "port":  5432,
+    "program":  "C:\\ignite\\lib\\runtime\\jre-win\\bin\\java.exe",
+    "addresses":  [
+                      "13.124.111.232",
+                      "15.165.245.138",
+                      "15.164.120.176"
+                  ],
+    "rule":  "AC12-POC-SIM-CLOUD-OUTAGE",
+    "duration_seconds":  300,
+    "state":  "restored",
+    "updated_at":  "2026-10-28T08:26:05.8100094+00:00",
+    "block_started_at":  "2026-10-28T08:21:03.7493777+00:00",
+    "restored_at":  "2026-10-28T08:26:04.8945517+00:00",
+    "rule_remaining":  false
+}

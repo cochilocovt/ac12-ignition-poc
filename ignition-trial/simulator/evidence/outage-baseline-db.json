@@ -1,0 +1,36 @@
+[
+  {
+    "evidence": {
+      "cycle": {
+        "rows": 112,
+        "distinct_ids": 112,
+        "last_counter": 1422,
+        "first_counter": 1311,
+        "last_sample_ms": 1793175649068,
+        "last_ingested_at": "2026-10-28T08:20:50.404451+00:00"
+      },
+      "history": [
+        {
+          "rows": 1483,
+          "tagpath": "sim_test/analog",
+          "min_quality": 192,
+          "last_sample_ms": 1793175649918
+        },
+        {
+          "rows": 1484,
+          "tagpath": "sim_test/boolean",
+          "min_quality": 192,
+          "last_sample_ms": 1793175649918
+        },
+        {
+          "rows": 1486,
+          "tagpath": "sim_test/counter",
+          "min_quality": 192,
+          "last_sample_ms": 1793175649918
+        }
+      ],
+      "db_timezone": "UTC",
+      "observed_at": "2026-10-28T08:20:52.247235+00:00"
+    }
+  }
+]
