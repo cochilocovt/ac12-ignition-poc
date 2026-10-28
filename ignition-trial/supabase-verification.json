@@ -1,0 +1,94 @@
+{
+  "verified_date": "2026-10-28",
+  "timezone": "Asia/Calcutta",
+  "project": {
+    "id": "yvjbawzwjnilwuddaikj",
+    "name": "ac12-poc",
+    "organization": "VEEMAP Utd.",
+    "region": "ap-northeast-2",
+    "plan": "free",
+    "status": "ACTIVE_HEALTHY",
+    "postgres_version": "17.11",
+    "database": "postgres",
+    "database_bytes": 10917555,
+    "max_database_connections": 60
+  },
+  "migration": {
+    "version": "20261028054156",
+    "name": "prepare_ac12_ignition_writer"
+  },
+  "catalog_verification": [
+    {
+      "verification": {
+        "role": {
+          "name": "ignition_writer",
+          "login": true,
+          "inherit": false,
+          "settings": [
+            "search_path=ac12",
+            "TimeZone=UTC"
+          ],
+          "superuser": false,
+          "bypass_rls": false,
+          "create_role": false,
+          "replication": false,
+          "create_database": false
+        },
+        "schema_owner": "ignition_writer",
+        "writer_connect": true,
+        "remaining_probe": null,
+        "timestamp_check": {
+          "utc": "2026-10-28T00:00:00+00:00",
+          "india": "2026-10-28T05:30:00"
+        },
+        "ac12_table_count": 0,
+        "public_schema_usage": false,
+        "writer_schema_usage": true,
+        "writer_public_create": false,
+        "writer_schema_create": true,
+        "anonymous_schema_usage": false,
+        "writer_database_create": false,
+        "postgres_inherits_writer": false,
+        "authenticated_schema_usage": false,
+        "postgres_can_assume_writer": false,
+        "writer_can_assume_postgres": false
+      }
+    }
+  ],
+  "pooler": {
+    "host": "aws-0-ap-northeast-2.pooler.supabase.com",
+    "port": 5432,
+    "database": "postgres",
+    "username": "ignition_writer.yvjbawzwjnilwuddaikj",
+    "mode": "session",
+    "tcp_test_succeeded": true,
+    "pool_size_per_user_database": 15,
+    "max_pooler_clients": 200,
+    "compute": "Nano",
+    "server_ssl_enforcement": false,
+    "tls": {
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "chain_verified": true,
+      "hostname_verified": true,
+      "ca_file": "ignition-trial/certificates/supabase-prod-ca-2021.crt",
+      "ca_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+      "certificate_expires_utc": "2030-03-11T15:56:33Z",
+      "first_system_trust_attempt": "UntrustedRoot",
+      "retry_with_official_ca": "passed"
+    },
+    "database_password_authentication": "pending human password entry"
+  },
+  "advisors": {
+    "security": [],
+    "performance": []
+  },
+  "proof": {
+    "writer_ddl_dml_sequence": "passed using SET LOCAL ROLE; temporary probe removed",
+    "timestamp_conversion": "2026-10-28T00:00:00Z -> 2026-10-28 05:30:00 Asia/Calcutta",
+    "password_authentication": "not tested; human password entry required",
+    "jdbc_trust": "not tested",
+    "ingestion_tables": "absent",
+    "live_plc": "not contacted"
+  }
+}

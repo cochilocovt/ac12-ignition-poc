@@ -2,6 +2,8 @@
 
 Prepared: 2026-10-26 (Asia/Calcutta). Baseline repository commit: `87bba29b70aa735f534568f36d2ed7e91e655223`.
 
+Supabase execution update: 2026-10-28. The project, private schema, writer permissions and cloud TCP/TLS checks are prepared. Human password entry and actual Ignition authentication/ingestion remain open. See [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md) for evidence and the remaining dependencies. The current instruction prohibits all PLC/machine-network contact.
+
 Goal: acquire live AC12 machine data through Ignition, send it to cloud Postgres, and demonstrate read-only operation, useful cycle records, and recovery from a cloud outage.
 
 This is the current task checklist. It updates the starting point in [POC_PLAN.md](POC_PLAN.md): Ignition and Designer are already running on the laptop that will connect to the machine. Installation is complete enough to begin verification; edition, runtime module health, PLC connectivity, and cloud configuration still need checking. The original plan remains useful background, but follow this checklist where the two differ.
@@ -35,7 +37,7 @@ AC12 CompactLogix 5380
   -> Ignition Logix Driver / OPC UA / read-only AC12 tags
   -> cycle transaction group + SQL Historian + local store-and-forward
   -> laptop Wi-Fi / TLS
-  -> cloud Postgres (Neon is the existing preferred option)
+  -> Supabase Postgres through the Session pooler on TCP 5432
 ```
 
 | Resource | Planned value |
@@ -48,7 +50,7 @@ AC12 CompactLogix 5380
 | Controller | From handoff: `RFCBM_1PC_KAS_AC12`, CompactLogix 5380, firmware 38.11, slot 0; confirm live |
 | Tag import | `trial_tags_ignition.json`, root `AC12` in the selected tag provider |
 | Tag counts | State 20; Production 9; Product 4; Rejects 19; Process 11; Health 2 |
-| Database | Postgres database `ac12`; connection `CloudDB`; role `ignition_writer` |
+| Database | Supabase database `postgres`, private schema `ac12`; connection `CloudDB`; login `ignition_writer.<project-ref>` through the Session pooler |
 | Historian | SQL provider `CloudHistorian` using `CloudDB` |
 | Cycle log | Standard transaction group `AC12_CycleLog`; table `ac12_cycle_log` |
 | Simulator | Separate `SIM_TEST` tags, `SIM_CycleLog`, and `sim_cycle_log` |
@@ -100,18 +102,24 @@ Expect roughly one working day of configuration and observation if hardware, acc
 
 ## C. Prepare the cloud database
 
-- [ ] C1. Check whether a Neon project/database already exists. Reuse it if appropriate; otherwise create the agreed `ac12-poc` project/database `ac12` in an approved region. Check current storage, compute, connection, retention, and suspend/resume limits before sizing the run.
+- [x] C1. Verify the agreed Supabase project and its current limits. `ac12-poc` is ACTIVE_HEALTHY in the human-selected `ap-northeast-2` region, on the existing Free plan. Database `postgres`; private schema `ac12`; Nano compute; 60 database connections; pool size 15 per user/database and 200 pooler clients. Published storage/egress/pause/backup limits and the observed database size are recorded in [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md). Retention sizing still depends on measured ingestion growth.
 - [ ] C2. Create/verify a separate `ignition_writer` login. Confirm its actual privileges and grant only what this isolated POC needs: database CONNECT, schema USAGE/CREATE for automatic tables/partitions, and access to any pre-created tables/sequences. Do not assume a role is restricted simply because it has a separate name.
-- [ ] C3. Record the selected direct hostname, port 5432, database, and role. Store the password privately in the gateway/password manager. Keep connection strings containing passwords out of repository files and captures.
+  - Role/schema creation and DDL/DML/identity-sequence tests passed. The writer owns only its private schema, lacks privileged role attributes, and cannot assume `postgres` or create in `public`. Temporary setup membership was revoked. Fresh human password entry remains required.
+- [ ] C3. Record the selected **Session pooler** hostname, port 5432, database, and role. The verified fields are in [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md): database `postgres`, schema `ac12`, username `ignition_writer.yvjbawzwjnilwuddaikj`. Password-manager/gateway entry remains a human step. Keep credentials and actual connection strings out of repository files and captures.
 - [ ] C4. Check DNS and outbound TCP 5432 from this laptop to that known host, then verify actual authentication and table creation as `ignition_writer`. A TCP success or SQL-editor login as the database owner is insufficient.
+  - DNS/TCP passed for the verified cloud Session pooler; a credential-free PostgreSQL TLS handshake also passed. External password authentication and table creation through that authenticated connection remain pending. The completed SET ROLE probe is permission evidence, not a password-login test.
 - [ ] C5. Establish a TLS configuration with certificate/hostname verification supported by the installed JDBC driver and its trust configuration. Prefer `sslmode=verify-full`; resolve CA/trust errors rather than silently weakening validation. The original `sslmode=require` encrypts traffic but does not itself verify server identity in pgJDBC: [SSL documentation](https://jdbc.postgresql.org/documentation/ssl/).
+  - The current user-locked gateway setting is `sslmode=require`; no stronger JDBC setting has been substituted. The first system-trust probe failed with UntrustedRoot; one retry using the dashboard's public Supabase CA passed chain and hostname verification over TLS 1.3. The CA and probe are saved with the execution evidence. Actual JDBC trust verification is still open.
 - [ ] C6. Choose a timestamp policy before collecting test data. Prefer UTC instants for sample time and database ingestion time; document the actual SQL column types, gateway timezone, database session timezone, and display conversion to Asia/Calcutta. Verify with a known timestamp rather than assuming `t_stamp` semantics.
+  - Writer sessions default to UTC and a known UTC/Asia-Calcutta conversion passed. No ingestion tables exist yet, so actual column types, gateway conversion and latency semantics remain open.
 
 **Gate C:** writer-role authentication, schema/table permissions, verified TLS, and timestamp convention demonstrated.
 
+**Current Gate C status:** incomplete until the human sets a private writer password and the real client authentication/JDBC/timestamp checks pass. Catalog and disposable-table checks passed; no production measurements are claimed.
+
 ## D. Prove the database path using simulated data
 
-- [ ] D1. Create/verify PostgreSQL connection `CloudDB`. Starting URL: `jdbc:postgresql://<verified-host>:5432/ac12?sslmode=verify-full`, with tested trust settings and credentials entered separately. Confirm the gateway reports Valid.
+- [ ] D1. Create/verify PostgreSQL connection `CloudDB` using the verified Supabase **Session pooler**, port 5432, database `postgres`, and username `ignition_writer.<project-ref>`. Use the user-locked `sslmode=require` setting and human-entered credentials; actual JDBC certificate verification remains tracked in C5. Confirm the gateway reports Valid. Do not use the direct endpoint or the transaction pooler on 6543.
 - [ ] D2. Create/verify SQL Historian `CloudHistorian` against `CloudDB`. Inspect its Store and Forward engine, disk-cache capacity, disk thresholds, free space, and quarantine status.
 - [ ] D3. Create a simulator with a known monotonically increasing counter, a Boolean, and an analog value. Use the simulator available in 8.3.10; adapt the original Generic Simulator instructions if the UI offers a different simulator.
 - [ ] D4. Build `SIM_CycleLog` with the same one-way/insert/trigger/buffering settings planned for the real group in E4. Enable history on a few simulator tags and verify both a cycle table and historian records reach Postgres.
@@ -233,4 +241,4 @@ If machine/HMI behavior degrades, unexpected writes are identified, or communica
 |---|---|---|---|---|---|
 | | | | | | |
 
-Planning work completed in this session: clone, context review, static tag audit, read-only local readiness checks, and this plan. No PLC probing, network changes, gateway changes, cloud provisioning, or live logging tests were performed.
+Original planning session (2026-10-26): clone, context review, static tag audit, read-only local readiness checks, and this plan. Supabase execution on 2026-10-28 is recorded in [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md); it includes the applied schema/role migration and cloud-only connectivity checks. PLC and machine-network contact remains prohibited. Ingestion, outage and live measurement tasks are not marked complete.

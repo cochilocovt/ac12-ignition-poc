@@ -1,2 +1,3 @@
 *.ACD binary
 *.acd binary
+ignition-trial/certificates/*.crt -text

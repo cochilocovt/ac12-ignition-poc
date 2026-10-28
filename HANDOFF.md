@@ -2,7 +2,7 @@
 
 Read this first in any new session. Then open `ignition-trial/LAPTOP_TASK_PLAN.md`, the current execution checklist for this laptop. `ignition-trial/POC_PLAN.md` is the original setup plan; the current checklist updates its starting point and validation requirements.
 
-Last updated: 2026-10-26
+Last updated: 2026-10-28
 
 ## Goal
 
@@ -18,7 +18,7 @@ Run a proof of concept that sends live, **read-only** data from a fully automate
 | Decision | Choice | Why |
 |---|---|---|
 | Cloud target | **Cloud database (Postgres)**, not MQTT | Fewer moving parts, the data can be queried with SQL straight away, and Ignition's store-and-forward covers internet drops. MQTT can be added later as a second output. |
-| Database host | **Neon** (free plan) recommended | Plain Postgres over IPv4 with TLS. Supabase also works, but its free tier needs the *Session pooler* host because the direct host is IPv6-only. |
+| Database host | **Supabase**, existing `ac12-poc` Free project | Use the verified **Session pooler on 5432**. Database `postgres`, private schema `ac12`; the direct endpoint and transaction pooler on 6543 are excluded by the current execution instructions. |
 | Ignition edition | **Standard** (2-hour trial, can be reset) | **Not Maker.** Maker is licensed for personal, non-commercial use only, and this is a company machine. |
 | Write access | **Strictly read-only** | The exported PLC tags allow external writes. Keep imported tags `readOnly` and review transaction groups, scripts, bindings, and other OPC access for write behavior. |
 | ignition-mcp ([WhiskeyHouse/ignition-mcp](https://github.com/WhiskeyHouse/ignition-mcp)) | **Not used for the POC** | Needs Ignition 8.3+, the `ign` CLI, WebDev and Python 3.11. It exposes `tags_write` and `script_run`, and has no client authentication. It's a young project (about 39 stars, no releases). Possibly useful later, on a dev gateway only. |
@@ -33,10 +33,12 @@ Run a proof of concept that sends live, **read-only** data from a fully automate
 - [x] Local core JARs identify **8.3.10**, installed at **`C:\ignite`**. Required Logix Driver, OPC UA, SQL Bridge, Historian Core, and SQL Historian module packages are present.
 - [x] Static import audit: 65 atomic tags, six folders, all `readOnly: true`, all target `AC12_PLC`. No explicit tag groups are supplied, so scan rates must be configured.
 - [x] Detailed current-laptop task list written in `ignition-trial/LAPTOP_TASK_PLAN.md`.
-- [ ] Verify **Standard edition**, displayed version, active trial/license, and module runtime health. Earlier setup on the first laptop used Maker accidentally; the current laptop's edition has not been checked.
+- [x] Verified **Standard 8.3.10**, active trial, all 30 modules running, Windows service Running, configured default ports, and the original installer's valid Inductive Automation signature on 2026-10-28. Reset Trial appears in the banner after expiry.
+- [x] Supabase `ac12-poc` is healthy; migration `20261028054156_prepare_ac12_ignition_writer` created the writer and private schema. Writer DDL/DML/identity-sequence tests passed; cloud Session-pooler TCP and certificate/hostname validation passed. See `ignition-trial/SUPABASE_EXECUTION.md` and `supabase-verification.json`.
+- [ ] Human must set a fresh private writer password. External writer authentication, actual JDBC trust, `CloudDB`, `CloudHistorian`, and ingestion/recovery checks remain pending. The plugin session is not proof of a writer password login.
 - [ ] Confirm Designer project/provider. An existing `ostomy_bag` project directory was observed; determine its relationship to the planned `AC12_POC` before changes.
 - [ ] Identify/connect the wired NIC or USB Ethernet adapter: no Ethernet adapter appeared in the initial Windows adapter inventory. Wi-Fi and Tailscale were active.
-- [ ] PLC IP/subnet, assigned laptop IP, switch port, program correspondence, cloud configuration, and live tests remain unverified in this session. No PLC probing or operational configuration changes were performed.
+- [ ] PLC IP/subnet, assigned laptop IP, switch port, program correspondence, and live tests remain unverified. The current instruction prohibits PLC or machine-network connection, ping, scan or write. Supabase changes and cloud-only tests are documented separately.
 
 ## Facts about the PLC (from the .ACD)
 
@@ -70,7 +72,7 @@ Run a proof of concept that sends live, **read-only** data from a fully automate
 - Device name: **`AC12_PLC`** exactly, using the Allen-Bradley Logix Driver with hostname = the PLC's IP.
 - Imported tag folder: `AC12/{State,Production,Product,Rejects,Process,Health}`.
 - OPC paths look like `ns=1;s=[AC12_PLC]CELL_CYCLES`. Every tag has `readOnly: true`.
-- Database connection: `CloudDB`, user `ignition_writer`. Current preferred URL: `jdbc:postgresql://<host>:5432/ac12?sslmode=verify-full`, with tested JDBC certificate trust settings; the original plan used encryption-only `sslmode=require`.
+- Database connection: `CloudDB`; Supabase Session pooler, port 5432, database `postgres`, private schema `ac12`, username `ignition_writer.<project-ref>`. The current user-locked client SSL setting is `sslmode=require`; actual JDBC certificate verification remains open. Separate nonsecret connection parameters and the public CA are in `ignition-trial/SUPABASE_EXECUTION.md`. Password entry stays with the human.
 - Historian: `CloudHistorian`.
 - Transaction group: `AC12_CycleLog`, writing to table `ac12_cycle_log`. Trigger on observed changes of `CELL_CYCLES`; prove acquisition and group evaluation are fast enough before claiming one row per cycle. Configure OPC-to-DB inserts, disable trigger reset and both handshakes, and retain store-and-forward.
 - Verification SQL (queries A–E) is in `POC_PLAN.md`. The current checklist adds bounded runs, reset handling, duplicate detection, quality checks, and timestamp/latency verification.
