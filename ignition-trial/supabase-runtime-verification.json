@@ -1,0 +1,263 @@
+{
+  "verified_at_utc": "2026-10-28 06:21:08 UTC",
+  "project_ref": "yvjbawzwjnilwuddaikj",
+  "gateway": {
+    "edition": "Standard",
+    "version": "8.3.10",
+    "administrator_sign_in_verified": true
+  },
+  "database_connection": {
+    "name": "CloudDB",
+    "driver": "PostgreSQL",
+    "status": "VALID",
+    "host": "aws-0-ap-northeast-2.pooler.supabase.com",
+    "port": 5432,
+    "method": "Session pooler",
+    "database": "postgres",
+    "schema": "ac12",
+    "username": "ignition_writer.yvjbawzwjnilwuddaikj",
+    "sslmode": "require",
+    "credential_mode": "Embedded Secret",
+    "credential_value_recorded": false,
+    "max_active_connections": 8,
+    "extra_properties": {
+      "autosave": "always",
+      "cleanupSavepoints": true
+    }
+  },
+  "historian": {
+    "name": "CloudHistorian",
+    "type": "SQL Historian",
+    "enabled": true,
+    "status": "RUNNING",
+    "data_source": "CloudDB",
+    "partitioning_enabled": true,
+    "preprocessed_partitions_enabled": false,
+    "default_pruning": {
+      "enabled": true,
+      "age": 1,
+      "units": "Months"
+    },
+    "ingestion_and_retention_sizing_tested": false
+  },
+  "store_and_forward": {
+    "engine": "CloudDB",
+    "status": "FULLY OPERATIONAL",
+    "forwarding_policy": "ALL",
+    "forward_rate_ms": 1000,
+    "engine_scan_rate_ms": 100,
+    "memory_to_disk_time_threshold_ms": 30000,
+    "memory_to_disk_data_threshold": 10000,
+    "batch_size": 10000,
+    "primary_store_maintenance_value": 0,
+    "secondary_store_maintenance_value": 0,
+    "zero_maintenance_value_means": "no configured maintenance limit",
+    "secondary_store_maintenance_type": "COUNT",
+    "secondary_store_maintenance_action": "PREVENT_NEW_DATA",
+    "pending": 0,
+    "quarantined": 0,
+    "dropped": 0,
+    "registered_pipeline": {
+      "name": "cloudhistorian",
+      "system": "Tag History",
+      "flavor": "Tag Historical Data",
+      "memory_records": 0,
+      "disk_records": 0,
+      "quarantined": 0
+    },
+    "outage_recovery_tested": false
+  },
+  "laptop_storage": {
+    "drive": "C",
+    "file_system": "NTFS",
+    "health": "Healthy",
+    "size_bytes": 495341006848,
+    "free_bytes": 312308211712
+  },
+  "runtime_database_verification": {
+    "ac12_tables": [
+      {
+        "name": "sqlth_annotations",
+        "owner": "ignition_writer"
+      },
+      {
+        "name": "sqlth_drv",
+        "owner": "ignition_writer"
+      },
+      {
+        "name": "sqlth_partitions",
+        "owner": "ignition_writer"
+      },
+      {
+        "name": "sqlth_sce",
+        "owner": "ignition_writer"
+      },
+      {
+        "name": "sqlth_scinfo",
+        "owner": "ignition_writer"
+      },
+      {
+        "name": "sqlth_te",
+        "owner": "ignition_writer"
+      }
+    ],
+    "writer_sessions": 2,
+    "writer_server_tls": [
+      {
+        "ssl": false,
+        "version": null
+      }
+    ],
+    "ac12_timestamp_columns": [
+      {
+        "type": "bigint",
+        "table": "sqlth_annotations",
+        "column": "start_time"
+      },
+      {
+        "type": "bigint",
+        "table": "sqlth_annotations",
+        "column": "end_time"
+      },
+      {
+        "type": "bigint",
+        "table": "sqlth_partitions",
+        "column": "start_time"
+      },
+      {
+        "type": "bigint",
+        "table": "sqlth_partitions",
+        "column": "end_time"
+      },
+      {
+        "type": "bigint",
+        "table": "sqlth_sce",
+        "column": "start_time"
+      },
+      {
+        "type": "bigint",
+        "table": "sqlth_sce",
+        "column": "end_time"
+      },
+      {
+        "type": "bigint",
+        "table": "sqlth_te",
+        "column": "created"
+      },
+      {
+        "type": "bigint",
+        "table": "sqlth_te",
+        "column": "retired"
+      }
+    ]
+  },
+  "ssl_interpretation": "CloudDB uses sslmode=require. The separate credential-free CA probe verified the client-facing pooler certificate and hostname. pg_stat_ssl describes pooler-to-database backends, not the JDBC-to-pooler leg; it reported ssl=false on those internal backends. JDBC certificate/hostname verification has not been enabled or demonstrated.",
+  "advisors": {
+    "security": [],
+    "performance": [
+      {
+        "name": "no_primary_key",
+        "title": "No Primary Key",
+        "level": "INFO",
+        "facing": "EXTERNAL",
+        "categories": [
+          "PERFORMANCE"
+        ],
+        "description": "Detects if a table does not have a primary key. Tables without a primary key can be inefficient to interact with at scale.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0004_no_primary_key",
+        "count": 2,
+        "findings": [
+          {
+            "detail": "Table \\`ac12.sqlth_sce\\` does not have a primary key",
+            "metadata": {
+              "name": "sqlth_sce",
+              "type": "table",
+              "schema": "ac12"
+            },
+            "observed_at": "2026-10-28T06:20:12.095Z"
+          },
+          {
+            "detail": "Table \\`ac12.sqlth_partitions\\` does not have a primary key",
+            "metadata": {
+              "name": "sqlth_partitions",
+              "type": "table",
+              "schema": "ac12"
+            },
+            "observed_at": "2026-10-28T06:20:12.095Z"
+          }
+        ]
+      },
+      {
+        "name": "unused_index",
+        "title": "Unused Index",
+        "level": "INFO",
+        "facing": "EXTERNAL",
+        "categories": [
+          "PERFORMANCE"
+        ],
+        "description": "Detects if an index has never been used and may be a candidate for removal.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index",
+        "count": 5,
+        "findings": [
+          {
+            "detail": "Index \\`sqlth_scestart_timendx\\` on table \\`ac12.sqlth_sce\\` has not been used",
+            "metadata": {
+              "name": "sqlth_sce",
+              "type": "table",
+              "schema": "ac12"
+            },
+            "observed_at": "2026-10-28T06:20:12.095Z"
+          },
+          {
+            "detail": "Index \\`sqlth_sceend_timendx\\` on table \\`ac12.sqlth_sce\\` has not been used",
+            "metadata": {
+              "name": "sqlth_sce",
+              "type": "table",
+              "schema": "ac12"
+            },
+            "observed_at": "2026-10-28T06:20:12.095Z"
+          },
+          {
+            "detail": "Index \\`sqlth_tetagpathndx\\` on table \\`ac12.sqlth_te\\` has not been used",
+            "metadata": {
+              "name": "sqlth_te",
+              "type": "table",
+              "schema": "ac12"
+            },
+            "observed_at": "2026-10-28T06:20:12.095Z"
+          },
+          {
+            "detail": "Index \\`sqlthannotationsstarttimendx\\` on table \\`ac12.sqlth_annotations\\` has not been used",
+            "metadata": {
+              "name": "sqlth_annotations",
+              "type": "table",
+              "schema": "ac12"
+            },
+            "observed_at": "2026-10-28T06:20:12.095Z"
+          },
+          {
+            "detail": "Index \\`sqlth_annotationsend_timendx\\` on table \\`ac12.sqlth_annotations\\` has not been used",
+            "metadata": {
+              "name": "sqlth_annotations",
+              "type": "table",
+              "schema": "ac12"
+            },
+            "observed_at": "2026-10-28T06:20:12.095Z"
+          }
+        ]
+      }
+    ]
+  },
+  "acceptance": {
+    "phase_3_stop_condition_met": true,
+    "phase_4_started": false,
+    "plc_or_machine_network_contact": false,
+    "measurement_data_validated": false
+  },
+  "screenshots": [
+    "evidence/2026-10-28/clouddb-valid.jpg",
+    "evidence/2026-10-28/cloudhistorian-running.jpg",
+    "evidence/2026-10-28/store-forward-status.jpg",
+    "evidence/2026-10-28/store-forward-pipeline.jpg"
+  ]
+}

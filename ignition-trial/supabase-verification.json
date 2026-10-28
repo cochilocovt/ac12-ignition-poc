@@ -1,5 +1,7 @@
 {
   "verified_date": "2026-10-28",
+  "stage": "Before CloudDB and CloudHistorian creation; see the runtime verification for the completed gateway state",
+  "runtime_verification_file": "supabase-runtime-verification.json",
   "timezone": "Asia/Calcutta",
   "project": {
     "id": "yvjbawzwjnilwuddaikj",
