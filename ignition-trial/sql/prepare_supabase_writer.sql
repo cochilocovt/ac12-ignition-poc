@@ -1,7 +1,7 @@
 -- Applied through the Supabase plugin on 2026-10-28.
 -- Remote migration: 20261028054156_prepare_ac12_ignition_writer.
 -- One-time setup snapshot: already applied. Do not rerun against the prepared project.
--- A human must set the login password separately; this file contains no credential.
+-- Login password configured separately under user authorization; no credential is recorded here.
 BEGIN;
 CREATE ROLE ignition_writer
   LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS;

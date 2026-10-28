@@ -77,7 +77,8 @@
       "first_system_trust_attempt": "UntrustedRoot",
       "retry_with_official_ca": "passed"
     },
-    "database_password_authentication": "pending human password entry"
+    "writer_password_configuration": "completed through the plugin under explicit user authorization; value not recorded",
+    "database_password_authentication": "pending actual client authentication"
   },
   "advisors": {
     "security": [],
@@ -86,7 +87,7 @@
   "proof": {
     "writer_ddl_dml_sequence": "passed using SET LOCAL ROLE; temporary probe removed",
     "timestamp_conversion": "2026-10-28T00:00:00Z -> 2026-10-28 05:30:00 Asia/Calcutta",
-    "password_authentication": "not tested; human password entry required",
+    "password_authentication": "not tested; external writer login required",
     "jdbc_trust": "not tested",
     "ingestion_tables": "absent",
     "live_plc": "not contacted"

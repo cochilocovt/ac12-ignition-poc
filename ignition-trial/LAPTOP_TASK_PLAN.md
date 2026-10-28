@@ -2,7 +2,7 @@
 
 Prepared: 2026-10-26 (Asia/Calcutta). Baseline repository commit: `87bba29b70aa735f534568f36d2ed7e91e655223`.
 
-Supabase execution update: 2026-10-28. The project, private schema, writer permissions and cloud TCP/TLS checks are prepared. Human password entry and actual Ignition authentication/ingestion remain open. See [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md) for evidence and the remaining dependencies. The current instruction prohibits all PLC/machine-network contact.
+Supabase execution update: 2026-10-28. The project, private schema, writer permissions and cloud TCP/TLS checks are prepared. The writer password is configured; actual client authentication and Ignition ingestion remain open. Gateway administrator sign-in is required to continue configuration. See [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md) for evidence and the remaining dependencies. The current instruction prohibits all PLC/machine-network contact.
 
 Goal: acquire live AC12 machine data through Ignition, send it to cloud Postgres, and demonstrate read-only operation, useful cycle records, and recovery from a cloud outage.
 
@@ -103,8 +103,8 @@ Expect roughly one working day of configuration and observation if hardware, acc
 ## C. Prepare the cloud database
 
 - [x] C1. Verify the agreed Supabase project and its current limits. `ac12-poc` is ACTIVE_HEALTHY in the human-selected `ap-northeast-2` region, on the existing Free plan. Database `postgres`; private schema `ac12`; Nano compute; 60 database connections; pool size 15 per user/database and 200 pooler clients. Published storage/egress/pause/backup limits and the observed database size are recorded in [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md). Retention sizing still depends on measured ingestion growth.
-- [ ] C2. Create/verify a separate `ignition_writer` login. Confirm its actual privileges and grant only what this isolated POC needs: database CONNECT, schema USAGE/CREATE for automatic tables/partitions, and access to any pre-created tables/sequences. Do not assume a role is restricted simply because it has a separate name.
-  - Role/schema creation and DDL/DML/identity-sequence tests passed. The writer owns only its private schema, lacks privileged role attributes, and cannot assume `postgres` or create in `public`. Temporary setup membership was revoked. Fresh human password entry remains required.
+- [x] C2. Create/verify a separate `ignition_writer` login. Confirm its actual privileges and grant only what this isolated POC needs: database CONNECT, schema USAGE/CREATE for automatic tables/partitions, and access to any pre-created tables/sequences. Do not assume a role is restricted simply because it has a separate name.
+  - Role/schema creation and DDL/DML/identity-sequence tests passed. The writer owns only its private schema, lacks privileged role attributes, and cannot assume `postgres` or create in `public`. Temporary setup membership was revoked. The password was configured through the Supabase plugin under explicit user authorization; its value is not recorded. External password authentication remains tracked in C4.
 - [ ] C3. Record the selected **Session pooler** hostname, port 5432, database, and role. The verified fields are in [SUPABASE_EXECUTION.md](SUPABASE_EXECUTION.md): database `postgres`, schema `ac12`, username `ignition_writer.yvjbawzwjnilwuddaikj`. Password-manager/gateway entry remains a human step. Keep credentials and actual connection strings out of repository files and captures.
 - [ ] C4. Check DNS and outbound TCP 5432 from this laptop to that known host, then verify actual authentication and table creation as `ignition_writer`. A TCP success or SQL-editor login as the database owner is insufficient.
   - DNS/TCP passed for the verified cloud Session pooler; a credential-free PostgreSQL TLS handshake also passed. External password authentication and table creation through that authenticated connection remain pending. The completed SET ROLE probe is permission evidence, not a password-login test.
@@ -115,7 +115,7 @@ Expect roughly one working day of configuration and observation if hardware, acc
 
 **Gate C:** writer-role authentication, schema/table permissions, verified TLS, and timestamp convention demonstrated.
 
-**Current Gate C status:** incomplete until the human sets a private writer password and the real client authentication/JDBC/timestamp checks pass. Catalog and disposable-table checks passed; no production measurements are claimed.
+**Current Gate C status:** incomplete until the real client authentication/JDBC/timestamp checks pass. The writer password is configured. Catalog and disposable-table checks passed; no production measurements are claimed.
 
 ## D. Prove the database path using simulated data
 

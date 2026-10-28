@@ -27,7 +27,7 @@ These are separate nonsecret fields, not a credential-bearing connection string.
 | Port | `5432` |
 | Database | `postgres` |
 | Gateway username | `ignition_writer.yvjbawzwjnilwuddaikj` |
-| Password | Human entry required; never record it in this repository |
+| Password | Configured under explicit user authorization; gateway entry pending; never record its value in this repository |
 | Client SSL setting | User-locked `sslmode=require`; actual JDBC configuration remains pending |
 | Pool size | 15 per database/role combination |
 | Maximum pooler clients | 200 |
@@ -57,7 +57,7 @@ UTC instants are the intended sample/ingestion policy. Writer sessions default t
 | Plan item | Status |
 |---|---|
 | C1 | Complete: project, region, plan/capacity and connection limits recorded |
-| C2 | Role/schema and permission tests complete; fresh human-entered password still required |
+| C2 | Complete: role/schema, permission tests and password configuration; external authentication remains in C4 |
 | C3 | Session pooler fields recorded; private password-manager/gateway entry pending |
 | C4 | DNS/TCP and credential-free TLS passed; password login through the pooler and table creation from that authenticated session pending |
 | C5 | CA/hostname validation passed in the Python probe; installed JDBC trust/configuration pending |
@@ -68,9 +68,11 @@ UTC instants are the intended sample/ingestion policy. Writer sessions default t
 
 No PLC or machine-network connection, ping, scan or write was performed. Live PLC-dependent tasks remain outside the authorized work.
 
-## Human credential step
+## Credential status and next checkpoint
 
-The role was created without a password. A human must set a fresh private password using `ALTER ROLE ignition_writer PASSWORD '[DB_PASSWORD]';`, replacing the placeholder privately, executing it, and then clearing the editor. Do not save or commit the filled query. The next authentication check must use the separate writer login, not the administrator or plugin session.
+The role was initially created without a password. On 2026-10-28 the user explicitly authorized setting its password through the Supabase plugin, and the credential update succeeded. The value is not recorded in project files or migration history. External writer authentication remains untested. The next authentication check must use the separate writer login, not the administrator or plugin session.
+
+The local gateway currently requires administrator sign-in. The database writer credential is separate from the Ignition administrator credential. CloudDB and CloudHistorian configuration must continue after that sign-in; no gateway configuration was changed in this step.
 
 See [verification SQL](sql/verify_supabase_writer.sql) and [machine-readable evidence](supabase-verification.json). Catalog and SET ROLE tests are not proof of an external password login.
 
