@@ -17,5 +17,9 @@ Purpose: retain the workflow and its evidence so later sessions can resume witho
 | Recovery | Source vs DB bounded snapshots, historian query, SF screenshots | All 151 acquired cycles persisted once; cycle backlog delivered within 7.5 s; history retained; quarantine/dropped zero |
 | Time semantics | Actual SQL types/UTC session/local JVM verified against epoch milliseconds | Source observation, group capture and server ingestion reported separately |
 | Skills | Created/installed two focused skills; both passed quick_validate; independent read-only forward-testing | Review exposed helper epoch/timestamp/quality false positives; checks and help contract were strengthened and tested; installed files match Git sources |
-| Trial | Await natural expiry; actual reset/resumption proof required | Do not use gwcmd -t (thread dump), clock changes or restart as reset proof |
+| Trial | Natural expiry observed on 2026-10-28; source/cycle logging stopped at 3190; user paused dry-run work | Separate user-requested Playwright auto-reset on 2026-10-29 verified a fresh 2:00:00 window; the original D7 gap report/D8 finalization remain open |
 | Finalization | Pending trial result, shutdown, idle buffer proof and final exports | Do not mark full section D complete before these pass |
+
+## Separate trial scheduler request — 2026-10-29
+
+User confirmed `gambino` and stopping when the Gateway service stops. Implemented `../trial-autoreset/` with an initial login/reset if expired, two-hour sleeps, a fresh short-lived headless browser per run, and a Windows SCM event listener. The browser stays closed between runs. A direct process-exit wait was denied for the SYSTEM service; an SCM subscription worked without administrator access. Five tests and an actual login/reset passed. Credentials/runtime logs remain outside Git. This separate scheduler request does not resume or complete the paused simulator dry-run goal.

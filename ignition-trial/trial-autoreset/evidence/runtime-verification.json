@@ -1,0 +1,14 @@
+{
+  "verifiedAtUtc": "2026-10-29T08:08:50.8316329+00:00",
+  "workerPid": 24972,
+  "gatewayPid": 15552,
+  "phase": "waiting",
+  "resetAt": 1793261096771,
+  "remainingSecondsAtReset": 7200,
+  "nextRunAtUtc": "2026-10-29T10:04:56.7710000+00:00",
+  "nextRunAtIST": "2026-10-29 15:34:56 +05:30",
+  "browserClosedBetweenRuns": true,
+  "serviceListener": "Windows SCM event subscription",
+  "validation": "Five tests passed; real Gateway login/reset verified; service was left running",
+  "initialCorrection": "Direct SYSTEM process wait was denied; replaced with unprivileged SCM event subscription"
+}

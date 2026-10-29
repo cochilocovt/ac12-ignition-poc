@@ -2,7 +2,9 @@
 
 Read this first in any new session. Then open `ignition-trial/LAPTOP_TASK_PLAN.md`, the current execution checklist for this laptop. `ignition-trial/POC_PLAN.md` is the original setup plan; the current checklist updates its starting point and validation requirements.
 
-Last updated: 2026-10-28
+Last updated: 2026-10-29
+
+Trial scheduler update: 2026-10-29. The user requested a standalone Playwright auto-reset worker, confirmed the existing `gambino` account, and chose to stop it when the Gateway Windows service stops. Source and launchers are in `ignition-trial/trial-autoreset/`. It signs in at startup, resets an already-expired trial if needed, then sleeps two hours between browser runs. Initial login and a real reset to 2:00:00 passed; status/logs and credentials remain in protected local storage. Start.cmd begins a new session; Stop.cmd stops only the worker. The simulator dry-run goal remains paused/incomplete; this utility does not close its D7/D8 acceptance work.
 
 ## Goal
 
